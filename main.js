@@ -13,34 +13,65 @@ const operators = ["+", "-", "/", "x"]
 // Get the number through event listener
 
 let arr = [];
+let currentNumber = "";
 
 calculatorBtns.forEach((button) => {
     button.addEventListener("click", () => {
         
-        if (button.textContent === "=" || button.textContent === "C") {
+        if (button.textContent === "=") {
 
-            operate(arr, oper)
-            arr.length = [];
+            if(arr.length < 1) {
+                currentNumber = "";
+                arr = []
+                mainScreenNumber.textContent = 0;
+                queueScreenNumber.textContent = null;
+                return;
+            }
+
+            arr.push(+currentNumber)
+            currentNumber = "";
+            console.log(arr);
+            arr.push(operate(arr, oper));
             console.log(arr);
 
         } else if (operators.includes(button.textContent)) {
-            
-            oper = button.textContent;
-            console.log(oper);
 
-            queueScreenNumber.textContent = arr[0] + oper;
+            if(currentNumber !== "") {
+                arr.push(+currentNumber)
+            }
+
+            console.log(arr);
+            oper = button.textContent;
+            currentNumber = "";
+            mainScreenNumber.textContent = oper;
+
+            
+            
+            
+            
+
+            
 
         } else if (numbers.includes(+button.textContent)) {
+            
+            currentNumber += button.textContent;
+            
+            mainScreenNumber.textContent = currentNumber;
 
-            arr.push(+button.textContent)
-            console.log(arr);
+            
 
-            mainScreenNumber.textContent = button.textContent;
 
         } else if (button.textContent === "AC") {
+            currentNumber = "";
+            arr = []
             mainScreenNumber.textContent = 0;
             queueScreenNumber.textContent = null;
-        } 
+
+        } else if (button.textContent === "C") {
+            currentNumber = "";
+            mainScreenNumber.textContent = 0;
+            queueScreenNumber.textContent = null;     
+        }
 
     })
     
@@ -51,49 +82,97 @@ calculatorBtns.forEach((button) => {
 
 // Operate function
 function operate (numbers, operatorSign) {
-    
+
+    let result = 0;
+
     if (operatorSign === "+") {
-        mainScreenNumber.textContent = add(numbers)
-        queueScreenNumber.textContent = numbers[0] + oper + numbers [1];
+        result = add(numbers);
     } else if (operatorSign === "-") {
-        mainScreenNumber.textContent = substract(numbers)
-        queueScreenNumber.textContent = numbers[0] + oper + numbers [1];
+        result = substract(numbers)
     } else if (operatorSign === "x") {
-        mainScreenNumber.textContent = multiplication(numbers)
-        queueScreenNumber.textContent = numbers[0] + oper + numbers [1];
+        result = multiplication(numbers);
     } else {
-        mainScreenNumber.textContent = division(numbers)
-        queueScreenNumber.textContent = numbers[0] + oper + numbers [1];
+        result = division(numbers);
     }
 
+        mainScreenNumber.textContent = result
+
+        if (arr.length === 2) {
+            queueScreenNumber.textContent = numbers[0] + operatorSign + numbers [1];
+        } else if(arr.length > 2) {
+            queueScreenNumber.textContent = numbers[arr.length - 2] + operatorSign + numbers[arr.length - 1];
+        }
+
+        return result;
     }
 
 
 // Add operator function
 
 function add (numbers) {
-    let c = numbers[0] + numbers[1];
+    
+    let c = 0;
+
+    for (let i = 1; i < numbers.length; i++)
+    
+    if (numbers.length === 2) {
+    c = numbers[0] + numbers[1];
+    
+    } else {
+    c = numbers[i-1] + numbers[i]
+    }
+    
     return c;
 }
 
 //Substract
 
 function substract (numbers) {
-    let c = numbers[0] - numbers[1];
+     let c = 0;
+
+    for (let i = 1; i < numbers.length; i++)
+    
+    if (numbers.length === 2) {
+    c = numbers[0] - numbers[1];
+    
+    } else {
+    c = numbers[i-1] - numbers[i]
+    }
+    
     return c;
 }
 
 // Multiplication
 
 function multiplication (numbers) {
-    let c = numbers[0] * numbers[1];
+     let c = 0;
+
+    for (let i = 1; i < numbers.length; i++)
+    
+    if (numbers.length === 2) {
+    c = numbers[0] * numbers[1];
+    
+    } else {
+    c = numbers[i-1] * numbers[i]
+    }
+    
     return c;
 }
 
 // Division
 
 function division (numbers) {
-    let c = numbers[0] / numbers[1];
+    let c = 0;
+
+    for (let i = 1; i < numbers.length; i++)
+    
+    if (numbers.length === 2) {
+    c = numbers[0] / numbers[1];
+    
+    } else {
+    c = numbers[i-1] / numbers[i]
+    }
+    
     return c;
 }
 
