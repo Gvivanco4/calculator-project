@@ -57,6 +57,10 @@ body {
     
 }
 
+.element.column {
+    padding-top: 20px;
+}
+
 .screen {
     border: 1px solid black;
     width: 200px;
